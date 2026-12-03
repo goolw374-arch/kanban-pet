@@ -92,6 +92,7 @@
     background:#fffdf7;box-shadow:0 9px 24px rgba(85,76,54,.13);
     display:flex;align-items:center;justify-content:center;font-size:21px;line-height:1;
     cursor:pointer;transition:transform .16s ease,background .16s ease;padding:0;
+    text-decoration:none;color:inherit;
   }
   .tool:hover{transform:translateY(-2px) scale(1.05);background:#fffefb}
   .tool:active{transform:scale(.95)}
@@ -100,6 +101,8 @@
     position:fixed;left:0;right:0;bottom:10px;text-align:center;z-index:7;
     font-size:11.5px;letter-spacing:.06em;color:#8d9786;pointer-events:none;
   }
+  footer a{pointer-events:auto;color:#7d9a66;text-decoration:none;border-bottom:1px dotted #a9c096}
+  footer a:hover{color:#5f7d4e}
   .drop,.spark{
     position:absolute;left:62%;bottom:120px;z-index:3;font-size:22px;pointer-events:none;
     animation:floatUp .9s ease-out forwards;
@@ -155,10 +158,11 @@
     <button class="tool" id="water" title="浇水" aria-label="浇水">💧</button>
     <button class="tool" id="switch" title="换一朵" aria-label="换一朵">🔄</button>
     <button class="tool" id="help" title="怎么玩" aria-label="怎么玩">?</button>
+    <a class="tool" id="download" href="https://github.com/goolw374-arch/kanban-pet/releases/latest/download/kanban-pet-desktop.zip" target="_blank" rel="noopener" title="下载 Windows 桌面版" aria-label="下载 Windows 桌面版">⬇</a>
   </div>
 </div>
 
-<footer>网页版 · 桌面版还能让看山自由走动</footer>
+<footer>网页版 · <a href="https://github.com/goolw374-arch/kanban-pet/releases/latest/download/kanban-pet-desktop.zip" target="_blank" rel="noopener">下载 Windows 桌面版</a></footer>
 
 <script>
 (function () {
@@ -324,7 +328,7 @@
   document.getElementById('water').addEventListener('click', waterFlower);
   document.getElementById('switch').addEventListener('click', switchFlower);
   document.getElementById('help').addEventListener('click', function () {
-    speak('点我看花；💧 浇水三次开花；🔄 换花。桌面版还能让它自由走动。');
+    speak('点我看花；💧 浇水三次开花；🔄 换花。想装到桌面？点 ⬇ 下载 Windows 桌面版。');
   });
 
   render();
